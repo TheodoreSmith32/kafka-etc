@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "transaction_schema",
+  "type": "object",
+  "properties": {
+    "trx_id": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "amount": {
+      "type": ["integer", "null"]
+    },
+    "currency": {
+      "type": ["string", "null"],
+      "maxLength": 10
+    },
+    "account_no": {
+      "type": ["string", "null"],
+      "maxLength": 10
+    },
+    "source_trx": {
+      "type": ["string", "null"],
+      "maxLength": 100
+    },
+    "target_trx": {
+      "type": ["string", "null"],
+      "maxLength": 100
+    },
+    "status": {
+      "type": ["string", "null"],
+      "maxLength": 20
+    },
+    "trx_date": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "operation": {
+      "type": ["string", "null"],
+      "maxLength": 1
+    },
+    "kafka_timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "insert_timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "update_timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  },
+  "required": ["trx_id"]
+}

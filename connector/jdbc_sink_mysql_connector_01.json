@@ -1,0 +1,28 @@
+{
+  "name": "jdbc-sink-transaction-mysql-v08",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+    "topics": "transaction_filter_theo",
+
+    "connection.url": "jdbc:mysql://mysql-local:3306/app_db",
+    "connection.user": "app_user",
+    "connection.password": "app_password",
+    "table.name.format": "transaction_table",
+
+    "auto.create": "false",
+    "auto.evolve": "false",
+
+    "insert.mode": "upsert",
+    "pk.mode": "record_value",
+    "pk.fields": "trx_id",
+
+    "delete.enabled": "false",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+
+    "value.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+    "value.converter.schemas.enable": "true"
+  }
+}

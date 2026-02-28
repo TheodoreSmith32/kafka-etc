@@ -1,0 +1,39 @@
+{
+  "name": "debezium-postgres-transaction_06",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "2",
+
+    "database.hostname": "my-postgres",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "123",
+    "database.dbname": "mydb",
+    "table.include.list": "public.transaction_table_01",
+
+    "plugin.name": "pgoutput",
+    "slot.name": "transaction02_slot",
+    "publication.autocreate.mode": "filtered",
+    "snapshot.mode": "initial",
+
+    "topic.prefix": "transaction",
+
+    "key.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "key.converter.schema.registry.url": "http://schema-registry:8081",
+
+    "value.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+
+    "transforms": "route,unwrap",
+
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "transaction.public.transaction_table_01",
+    "transforms.route.replacement": "transaction-topic-06",
+
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "true",
+    "transforms.unwrap.delete.handling.mode": "drop",
+    "transforms.unwrap.add.fields": "op"
+
+  }
+}

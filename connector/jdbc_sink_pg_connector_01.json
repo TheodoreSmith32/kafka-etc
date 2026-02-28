@@ -1,0 +1,48 @@
+{
+  "name": "jdbc-sink-transaction-v05",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+
+    "topics": "transaction-topic-05",
+
+    "connection.url": "jdbc:postgresql://my-postgres:5432/sandbox",
+    "connection.user": "postgres",
+    "connection.password": "123",
+
+    "auto.create": "false",
+    "auto.evolve": "false",
+    
+    "insert.mode": "upsert",
+    "pk.mode": "record_value",
+    "pk.fields": "trx_id",
+
+    "table.name.format": "public.transaction01_sink",
+
+    "delete.enabled": "false",
+
+    "key.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "value.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "key.converter.schema.registry.url": "http://schema-registry:8081",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+
+
+    "transforms": "convertTrxTs,copyOp,addKafkaTs",
+
+
+    "transforms.convertTrxTs.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
+    "transforms.convertTrxTs.field": "trx_ts",
+    "transforms.convertTrxTs.target.type": "Timestamp",
+    "transforms.convertTrxTs.unix.precision": "microseconds",
+
+    "transforms.convertTrxTs.format": "yyyy-MM-dd HH:mm:ss",
+
+
+    "transforms.copyOp.type": "org.apache.kafka.connect.transforms.ReplaceField$Value",
+    "transforms.copyOp.renames": "__op:operation,trx_ts:trx_date",
+
+    "transforms.addKafkaTs.type": "org.apache.kafka.connect.transforms.InsertField$Value",
+    "transforms.addKafkaTs.timestamp.field": "kafka_timestamp"
+
+  }
+}
