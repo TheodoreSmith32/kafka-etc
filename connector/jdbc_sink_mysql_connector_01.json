@@ -1,5 +1,5 @@
 {
-  "name": "jdbc-sink-transaction-mysql-v08",
+  "name": "jdbc-sink-transaction-mysql-v11",
   "config": {
     "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
     "tasks.max": "1",
@@ -19,10 +19,24 @@
 
     "delete.enabled": "false",
 
-    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "key.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "key.converter.schema.registry.url": "http://schema-registry:8081",
 
     "value.converter": "io.confluent.connect.json.JsonSchemaConverter",
     "value.converter.schema.registry.url": "http://schema-registry:8081",
-    "value.converter.schemas.enable": "true"
+    "value.converter.schemas.enable": "true",
+
+    "transforms": "convertTrxTs,copyOp,addKafkaTs",
+
+    "transforms.convertTrxTs.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
+    "transforms.convertTrxTs.field": "trx_ts",
+    "transforms.convertTrxTs.target.type": "Timestamp",
+    "transforms.convertTrxTs.unix.precision": "microseconds",
+
+    "transforms.copyOp.type": "org.apache.kafka.connect.transforms.ReplaceField$Value",
+    "transforms.copyOp.renames": "__op:operation,trx_ts:trx_date",
+
+    "transforms.addKafkaTs.type": "org.apache.kafka.connect.transforms.InsertField$Value",
+    "transforms.addKafkaTs.timestamp.field": "kafka_timestamp"
   }
 }

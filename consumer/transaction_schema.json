@@ -30,25 +30,12 @@
       "type": ["string", "null"],
       "maxLength": 20
     },
-    "trx_date": {
-      "type": ["string", "null"],
-      "format": "date-time"
+    "trx_ts": {
+      "type": ["integer", "null"]
     },
-    "operation": {
+    "__op": {
       "type": ["string", "null"],
       "maxLength": 1
-    },
-    "kafka_timestamp": {
-      "type": ["string", "null"],
-      "format": "date-time"
-    },
-    "insert_timestamp": {
-      "type": ["string", "null"],
-      "format": "date-time"
-    },
-    "update_timestamp": {
-      "type": ["string", "null"],
-      "format": "date-time"
     }
   },
   "required": ["trx_id"]

@@ -3,7 +3,6 @@
   "config": {
     "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
     "tasks.max": "2",
-
     "database.hostname": "my-postgres",
     "database.port": "5432",
     "database.user": "postgres",
@@ -34,6 +33,5 @@
     "transforms.unwrap.drop.tombstones": "true",
     "transforms.unwrap.delete.handling.mode": "drop",
     "transforms.unwrap.add.fields": "op"
-
   }
 }

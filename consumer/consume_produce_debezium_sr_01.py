@@ -59,8 +59,6 @@ consumer_conf = {
 TOPIC = "transaction-topic-06"
 
 
-
-
 consumer = DeserializingConsumer(consumer_conf)
 consumer.subscribe([TOPIC],on_assign=on_assign_callback)
 
