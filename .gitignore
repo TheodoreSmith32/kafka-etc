@@ -1,0 +1,35 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache / build
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Kafka Connect plugins: download separately (see Readme), do not commit binaries
+connector-plugin/*.zip
+connector-plugin/*.jar
+connector-plugin/*/
+*.zip
+*.jar
+
+# Logs
+*.log
+
+# Windows / WSL metadata
+*:Zone.Identifier
+Thumbs.db
+Desktop.ini
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
